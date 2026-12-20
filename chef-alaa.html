@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شيف الاء – اطلب الآن</title>
+<meta name="claude:search" content="موقع طلب أونلاين لمطعم شيف الاء (Cafe Alaa). يعرض قائمة المعجنات والسندوتشات والطواجن بالدينار، ويختار الزبون الكميات ثم يرسل الطلب تلقائيا عبر واتساب مع عربون 30%. تصميم دافئ بلون بني وكريمي، يشبه تطبيقات طلب الطعام.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f8f1e3;--card:#fffaf0;--ink:#2b1d14;--mut:#7a6858;--brand:#3b2417;--acc:#b9732f;--line:#e5d8c0;--ok:#1f7a4d;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c140f;--card:#2a1f17;--ink:#f3e8d6;--mut:#b5a48f;--brand:#120c08;--acc:#e0954a;--line:#44352a;--ok:#5fd09b;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#1c140f;--card:#2a1f17;--ink:#f3e8d6;--mut:#b5a48f;--brand:#120c08;--acc:#e0954a;--line:#44352a;--ok:#5fd09b;--err:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;padding-bottom:90px}
+header{background:var(--brand);color:#f3e8d6;text-align:center;padding:22px 16px}
+header h1{margin:0;font-size:28px}header p{margin:4px 0 0;color:#d9c4a3;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:12px}
+h2{font-size:19px;margin:22px 4px 8px;color:var(--acc)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.item b{display:block;font-size:15px;font-weight:600}.item span{color:var(--mut);font-size:14px}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:34px;height:34px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);font-size:20px;cursor:pointer}
+.q button.plus{background:var(--acc);color:#fff}
+.q em{min-width:20px;text-align:center;font-style:normal;font-weight:700}
+#bar{position:fixed;inset:auto 0 0 0;background:var(--brand);color:#f3e8d6;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;z-index:5}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:16px;font-family:inherit;cursor:pointer}
+.btn:disabled{opacity:.5}
+#co{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px}
+label{display:block;margin:12px 0 4px;font-size:14px}
+input[type=text],input[type=tel],textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.req{color:var(--err)}
+.sum{background:var(--bg);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px;line-height:1.9}
+.sum div{display:flex;justify-content:space-between}
+.pay label{display:flex;gap:8px;align-items:center;margin:6px 0}
+#err{color:var(--err);font-size:14px;margin-top:8px;min-height:18px}
+.note{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>شيف الاء</h1><p>Cafe Alaa – اختر طلبك وأرسله عبر واتساب</p></header>
+<main>
+<div id="menu"></div>
+<section id="co">
+<h2 style="margin-top:0">إتمام الطلب</h2>
+<label>الاسم <span class="req">*</span></label><input type="text" id="name" autocomplete="name">
+<label>الموقع (العنوان) <span class="req">*</span></label><textarea id="loc" rows="2"></textarea>
+<label>رقم الهاتف الأول <span class="req">*</span></label><input type="tel" id="p1" inputmode="tel">
+<label>رقم الهاتف الثاني (اختياري)</label><input type="tel" id="p2" inputmode="tel">
+<label>طريقة الدفع</label>
+<div class="pay"><label><input type="radio" name="pay" value="كاش" checked> كاش</label></div>
+<div class="sum">
+<div><span>قيمة الطلب</span><b id="sTotal"></b></div>
+<div><span>عدد الأصناف</span><b id="sKinds"></b></div>
+<div><span>إجمالي القطع</span><b id="sPieces"></b></div>
+<div><span>العربون الإجباري (50%)</span><b id="sDep"></b></div>
+<div><span>المتبقي</span><b id="sRem"></b></div>
+</div>
+<p class="note">العربون إجباري بنسبة 50% من القيمة الكلية، وسيتم تأكيد طريقة تسليمه معك عبر واتساب.</p>
+<div id="err"></div>
+<button class="btn" style="width:100%" id="send">إرسال الطلب عبر واتساب</button>
+</section>
+</main>
+<div id="bar"><div><div id="bCount" style="font-size:13px"></div><b id="bTotal"></b></div><button class="btn" id="go" disabled>إتمام الطلب</button></div>
+<script>
+// ضع رقم واتساب المطعم هنا بصيغة دولية بدون + (مثال ليبيا: 218912345678)
+const WA_NUMBER="218929005353";
+const MENU=[
+{t:"المعجنات والمخبوزات",i:[["بيتزا",2],["كرواسون تن",3.5],["كرواسون دجاج",4],["كرواسون مفروم",4.5],["صفيحة جبنة وسبانخ",4],["صفيحة لحم",4.5],["بوريك جبنة وسبانخ",5],["بوريك مفروم",6]]},
+{t:"السندوتشات والبرجر",i:[["سندوتشات كرسبي",6],["كرسبي تورتيلا",7],["خبيزة البالونة حشوة دجاج كرسبي",6.5],["شاورما",6],["شاورما لحم",8],["ميني برجر دجاج",6],["ميني برجر لحم",7],["سندوتشات فاهيتا",6],["طابونة",6],["خبيزة كسكاس دجاج وبطاطا",5.5],["خبيزة كسكاس شريحة سكالوب",6],["خبيزة كسكاس كبدة اسكندراني",9],["خبيزة كسكاس بالكباب",6]]},
+{t:"الطواجن والمقبلات",i:[["طاجين جبن قوالب",5.5],["طاجين جبن مربعات",8],["كبة",6],["تارت دجاج",6]]}
+];
+const qty={},$=id=>document.getElementById(id);
+const f=n=>(Math.round(n*100)/100).toString().replace(/\.0+$/,"")+" د.ل";
+let k=0;
+$("menu").innerHTML=MENU.map(s=>`<h2>${s.t}</h2>`+s.i.map(([n,p])=>{const id=k++;qty[id]=0;return `<div class="item"><div><b>${n}</b><span>${f(p)}</span></div><div class="q"><button class="plus" data-id="${id}" data-d="1" aria-label="زيادة">+</button><em id="q${id}">0</em><button data-id="${id}" data-d="-1" aria-label="نقصان">−</button></div></div>`}).join("")).join("");
+const flat=MENU.flatMap(s=>s.i);
+function calc(){let t=0,kinds=0,pcs=0;flat.forEach(([n,p],i)=>{if(qty[i]){t+=qty[i]*p;kinds++;pcs+=qty[i]}});return{t,kinds,pcs}}
+function upd(){const c=calc();$("bTotal").textContent=f(c.t);$("bCount").textContent=c.kinds+" صنف • "+c.pcs+" قطعة";$("go").disabled=!c.pcs;if(!c.pcs)$("co").style.display="none";
+$("sTotal").textContent=f(c.t);$("sKinds").textContent=c.kinds;$("sPieces").textContent=c.pcs;$("sDep").textContent=f(c.t*.5);$("sRem").textContent=f(c.t*.5)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;const id=b.dataset.id;qty[id]=Math.max(0,qty[id]+ +b.dataset.d);$("q"+id).textContent=qty[id];upd()});
+$("go").onclick=()=>{$("co").style.display="block";$("co").scrollIntoView({behavior:"smooth"})};
+$("send").onclick=()=>{
+const c=calc(),name=$("name").value.trim(),loc=$("loc").value.trim(),p1=$("p1").value.trim(),p2=$("p2").value.trim();
+if(!c.pcs){$("err").textContent="اختر صنفاً واحداً على الأقل.";return}
+if(!name||!loc||p1.replace(/\D/g,"").length<8){$("err").textContent="الاسم والموقع ورقم الهاتف الأول (صحيح) حقول إجبارية.";return}
+$("err").textContent="";
+const pay=document.querySelector("input[name=pay]:checked").value;
+const lines=flat.map(([n,p],i)=>qty[i]?`• ${n} × ${qty[i]} = ${f(qty[i]*p)}`:null).filter(Boolean).join("\n");
+const msg=`طلب جديد – شيف الاء\n\nالاسم: ${name}\nالموقع: ${loc}\nالهاتف الأول: ${p1}\nالهاتف الثاني: ${p2||"—"}\n\nقيمة الطلب: ${f(c.t)}\nعدد الأصناف: ${c.kinds} (إجمالي القطع: ${c.pcs})\n\nالطلب:\n${lines}\n\nطريقة الدفع: ${pay}\nالعربون المطلوب (50%): ${f(c.t*.5)}\nالمتبقي: ${f(c.t*.5)}`;
+const url=`https://wa.me/${WA_NUMBER.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
+window.open(url,"_blank")||(location.href=url)};
+upd();
+</script>
+</body>
+</html>
