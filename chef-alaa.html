@@ -33,6 +33,11 @@ input[type=text],input[type=tel],input[type=date],input[type=time],textarea{widt
 .sum{background:var(--bg);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px;line-height:1.9}
 .sum div{display:flex;justify-content:space-between}
 .pay label{display:flex;gap:8px;align-items:center;margin:6px 0}
+.bank{border:1.5px solid var(--acc);border-radius:12px;padding:12px;margin:12px 0;background:var(--bg);text-align:right}.bank h4{margin:0;color:var(--acc);font-size:16px}.bank p{margin:4px 0;font-size:14px}
+.br{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}.br>div{min-width:0}.br span{display:block;font-size:12px;color:var(--mut)}.br b{display:block;font-size:14px;word-break:break-all;text-align:right;user-select:all;-webkit-user-select:all}
+.br button{flex:none;padding:8px 12px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--on);font:inherit;font-size:13px;cursor:pointer}
+.amt{text-align:center;border:2px solid var(--acc);border-radius:12px;padding:10px;margin:12px 0;background:var(--bg)}.amt span,.amt small{display:block;font-size:14px}.amt b{display:block;font-size:34px;line-height:1.5;color:var(--acc)}.amt small{color:var(--mut)}
+.must{color:var(--err);font-weight:700;font-size:14px;margin:8px 0}
 #err{color:var(--err);font-size:14px;margin-top:8px;min-height:18px}
 .note{font-size:13px;color:var(--mut)}
 .soon{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:12px;background:var(--acc);color:var(--on);font-size:12px;vertical-align:middle}.soonbox{opacity:.85;border:1.5px dashed var(--acc)}
@@ -216,7 +221,7 @@ h2.rv:not(.in)::after{transform:scaleX(0)}
 <body>
 <canvas id="fx" aria-hidden="true"></canvas><div id="sp"></div>
 <header><button type="button" id="skin" class="skinbtn">🌸 لو تحب الوردي اضغط هنا</button><button type="button" id="how" class="skinbtn howbtn">❓ كيف أطلب؟</button><img class="hlogo" alt="شعار شيف الاء"><h1 class="ttl">شيف الاء</h1><p>اختار طلبك، وإحنا نحضّروه بكل حب ❤️</p><div class="chips"><span>🤍 صُنع بكل حب</span><span>💬 الطلب عبر واتساب</span><span>📅 اختر موعد استلامك</span></div></header>
-<div id="ok" hidden><div class="okb"><div class="tick"><svg viewBox="0 0 52 52" width="44" height="44"><path class="ck" d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>تم تجهيز طلبك ❤️</h3><p>أكمل إرسال الرسالة في واتساب ليصلنا طلبك</p><div class="oid" id="oid"></div><div class="sum" id="okS"></div><a class="btn" id="okWa" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:10px">فتح واتساب لإكمال الإرسال</a><button class="btn shr" style="width:100%;margin-top:8px;background:transparent;color:var(--acc);border:1px solid var(--acc)">📤 شارك الموقع مع أصدقائك</button><button class="btn" id="okNew" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)">طلب جديد</button></div></div>
+<div id="ok" hidden><div class="okb"><div class="tick"><svg viewBox="0 0 52 52" width="44" height="44"><path class="ck" d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>تم تجهيز طلبك ❤️</h3><p>أكمل إرسال الرسالة في واتساب ليصلنا طلبك</p><div class="oid" id="oid"></div><div class="sum" id="okS"></div><div class="bank" id="bankOk"><h4>🏦 مصرف الصحاري</h4><p>باسم: <strong>عبد العاطي محمد نويرات</strong></p><div class="br"><div><span>رقم الحساب</span><b dir="ltr">2000105328</b></div><button type="button" data-copy="2000105328">📋 نسخ</button></div><div class="br"><div><span>الآيبان (IBAN)</span><b dir="ltr">LY79006001000002000105328</b></div><button type="button" data-copy="LY79006001000002000105328">📋 نسخ</button></div><p class="shot">📸 بعد إتمام الطلب، أرفق صورة التحويل على واتساب ليتم تأكيد طلبك.</p></div><p class="must">⚠️ ملاحظة: لن يتم تأكيد أي طلب بدون عربون.</p><a class="btn" id="okWa" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:10px">فتح واتساب لإكمال الإرسال</a><button class="btn shr" style="width:100%;margin-top:8px;background:transparent;color:var(--acc);border:1px solid var(--acc)">📤 شارك الموقع مع أصدقائك</button><button class="btn" id="okNew" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)">طلب جديد</button></div></div>
 <div id="splash"><img alt=""><div class="sl"></div></div>
 <main>
 <div class="love"><b>صُنع بكل حب ❤️</b><span>لأن كل صنف في معملنا يستاهل يتذوّق، نحضّروه بكل عناية وحب باش يوصلك بألذ طعم 😍</span></div>
@@ -239,17 +244,16 @@ h2.rv:not(.in)::after{transform:scaleX(0)}
 <label>تاريخ استلام الطلبية <span class="req">*</span></label><div class="dt"><select id="pdd"></select><select id="pdm"></select><select id="pdy"></select></div>
 <label for="slot">ساعة الاستلام <span class="req">*</span></label><input type="time" id="slot">
 <label>طريقة الدفع</label>
-<div class="pay"><label><input type="radio" name="pay" value="كاش" checked> كاش</label><label style="opacity:.55"><input type="radio" name="pay" value="تحويل مصرفي" disabled> تحويل مصرفي <small>(قريباً)</small></label></div>
-</div><div class="pn" id="p3p" hidden><div class="sum" id="rv3"></div><div id="lines" class="lines"></div>
+<div class="pay"><label><input type="radio" name="pay" value="كاش" checked> كاش</label><label><input type="radio" name="pay" value="تحويل مصرفي"> تحويل مصرفي</label></div></div><div class="pn" id="p3p" hidden><div class="sum" id="rv3"></div><div id="lines" class="lines" hidden></div>
 <div class="sum">
 
 <div><span>المجموع الكلي</span><b id="sTotal"></b></div>
 <div><span>عدد الأصناف</span><b id="sKinds"></b></div>
 <div><span>إجمالي القطع</span><b id="sPieces"></b></div>
-<div><span>العربون (50%)</span><b id="sDep"></b></div>
+<div><span id="sDepL">العربون (50%)</span><b id="sDep"></b></div>
 <div><span>المتبقي</span><b id="sRem"></b></div>
 </div>
-<p class="note">العربون بنسبة 50% من القيمة الكلية، وسيتم تأكيد طريقة تسليمه معك عبر واتساب.</p></div></div><div class="sh-foot"><div id="err"></div><div class="row"><button type="button" class="btn gh" id="back" hidden>رجوع</button><button type="button" class="btn" id="next">متابعة</button><button type="button" class="btn" id="send" hidden>إرسال الطلب عبر واتساب</button></div></div></div></div>
+<div class="seg" id="amtBox" hidden style="margin:10px 0"><button type="button" data-amt="dep" class="on">العربون فقط<small id="amtDep"></small></button><button type="button" data-amt="full">القيمة كاملة<small id="amtFull"></small></button></div><div class="amt" id="depNote"></div><div class="bank" id="bank3"><h4>🏦 مصرف الصحاري</h4><p>باسم: <strong>عبد العاطي محمد نويرات</strong></p><div class="br"><div><span>رقم الحساب</span><b dir="ltr">2000105328</b></div><button type="button" data-copy="2000105328">📋 نسخ</button></div><div class="br"><div><span>الآيبان (IBAN)</span><b dir="ltr">LY79006001000002000105328</b></div><button type="button" data-copy="LY79006001000002000105328">📋 نسخ</button></div><p class="shot">📸 بعد إتمام الطلب، أرفق صورة التحويل على واتساب ليتم تأكيد طلبك.</p></div><p class="must">⚠️ ملاحظة: لن يتم تأكيد أي طلب بدون عربون.</p></div></div><div class="sh-foot"><div id="err"></div><div class="row"><button type="button" class="btn gh" id="back" hidden>رجوع</button><button type="button" class="btn" id="next">متابعة</button><button type="button" class="btn" id="send" hidden>إرسال الطلب عبر واتساب</button></div></div></div></div>
 </main>
 <footer><button type="button" class="btn shr" style="margin-bottom:10px">📤 شارك الموقع مع أصدقائك</button><div>تم إنشاء الموقع عن طريق <b>كنيمو</b><br>للتواصل عبر واتساب: <a href="https://wa.me/218928617654" target="_blank" rel="noopener" dir="ltr">0928617654</a></div></footer>
 
@@ -291,7 +295,7 @@ $("err").textContent="";
 const pay=document.querySelector("input[name=pay]:checked").value;
 const lines=flat.map(([n,p],i)=>qty[i]?`• ${n} × ${qty[i]} = ${f(qty[i]*p)}`:null).filter(Boolean).join("\n");
 const now=new Date(),nowTxt=now.getDate()+" "+MON[now.getMonth()]+" "+now.getFullYear()+" – "+(now.getHours()%12||12)+":"+String(now.getMinutes()).padStart(2,"0")+(now.getHours()<12?" صباحاً":" مساءً");
-const msg=`طلب جديد #${oid} – شيف الاء\nوقت الطلب: ${nowTxt}\n\nالاسم: ${name}\nالمدينة: طرابلس\nالمنطقة: ${ar}\nالعنوان: ${loc}\nالهاتف الأول: ${p1}\nالهاتف الثاني: ${p2||"—"}\nتاريخ الاستلام: ${pdTxt}\n\nقيمة الطلب: ${f(c.t)}\nعدد الأصناف: ${c.kinds} (إجمالي القطع: ${c.pcs})\n\nالطلب:\n${lines}\n\nطريقة الدفع: ${pay}\nالعربون المطلوب (50%): ${f(c.t*.5)}\nالمتبقي: ${f(c.t*.5)}`;
+const msg=`طلب جديد #${oid} – شيف الاء\nوقت الطلب: ${nowTxt}\n\nالاسم: ${name}\nالمدينة: طرابلس\nالمنطقة: ${ar}\nالعنوان: ${loc}\nالهاتف الأول: ${p1}\nالهاتف الثاني: ${p2||"—"}\nتاريخ الاستلام: ${pdTxt}\n\nقيمة الطلب: ${f(c.t)}\nعدد الأصناف: ${c.kinds} (إجمالي القطع: ${c.pcs})\n\nالطلب:\n${lines}\n\nطريقة الدفع: ${pay}\n${payInfo(c.t).label}: ${f(payInfo(c.t).now)}\nالمتبقي: ${f(payInfo(c.t).rest)}\n\n📸 سأرفق صورة التحويل هنا لتأكيد الطلب.`;
 const url=`https://wa.me/${WA_NUMBER.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
 saveMe();window.open(url,"_blank")||(location.href=url);showOk(oid,url,c,pdTxt,ar,pay,nowTxt)};
 
@@ -313,9 +317,9 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.f
 const els=[...document.querySelectorAll(".item,#menu h2,.love,.brand")];els.forEach((e,i)=>{e.classList.add("rv");if(e.classList.contains("item"))e.style.setProperty("--dx",(i%2?-1:1)*60+"px")});
 setTimeout(()=>els.forEach(e=>io.observe(e)),1700)}
 function showOk(oid,url,c,pdTxt,ar,pay,nowTxt){$("oid").textContent="#"+oid;$("okWa").href=url;const S=$("okS");S.innerHTML="";
-[["وقت الطلب",nowTxt],["قيمة الطلب",f(c.t)],["العربون المطلوب (50%)",f(c.t*.5)],["المتبقي",f(c.t*.5)],["المنطقة",ar],["تاريخ الاستلام",pdTxt],["طريقة الدفع",pay]].forEach(([k,v])=>{const d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;d.append(a,b);S.append(d)});
+[["وقت الطلب",nowTxt],["قيمة الطلب",f(c.t)],[payInfo(c.t).label,f(payInfo(c.t).now)],["المتبقي",f(payInfo(c.t).rest)],["المنطقة",ar],["تاريخ الاستلام",pdTxt],["طريقة الدفع",pay]].forEach(([k,v])=>{const d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;d.append(a,b);S.append(d)});
 $("ok").hidden=false;window.scrollTo(0,0);celebrate()}
-$("okNew").onclick=()=>{Object.keys(qty).forEach(k=>{qty[k]=0;$("q"+k).textContent=0});upd();$("ok").hidden=true;showRep();window.scrollTo(0,0)};
+$("okNew").onclick=()=>{amt="dep";Object.keys(qty).forEach(k=>{qty[k]=0;$("q"+k).textContent=0});upd();$("ok").hidden=true;showRep();window.scrollTo(0,0)};
 function toast(m){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:60;max-width:90%;text-align:center";document.body.append(t)}t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display="none"},4000)}
 async function shareSite(){const u=location.href.split("#")[0],t="اطلب من شيف الاء، نحضّرها بكل حب ❤️";
 if(navigator.share){try{await navigator.share({title:"شيف الاء",text:t,url:u});return}catch(e){if(e&&e.name==="AbortError")return}}
@@ -329,7 +333,7 @@ function closeSheet(){$("sheet").hidden=true;document.body.style.overflow=""}
 function go(n){const pv=step;step=n;[1,2,3].forEach(i=>{$("p"+i+"p").hidden=i!==n});{const pn=$("p"+n+"p");pn.classList.remove("sf","sb");void pn.offsetWidth;if(!RM&&pv!==n)pn.classList.add(n>pv?"sf":"sb")}
 document.querySelectorAll(".steps span").forEach((x,i)=>x.classList.toggle("on",i+1<=n));
 $("pf").style.width=(n*33.34)+"%";$("back").hidden=n===1;$("next").hidden=n===3;$("send").hidden=n!==3;
-$("shT").textContent=["سلتك","بياناتك","تأكيد الطلب"][n-1];$("err").textContent="";if(n===3)fillReview();$("shB").scrollTop=0}
+$("shT").textContent=["سلتك","بياناتك","تأكيد الطلب"][n-1];$("err").textContent="";if(n===3){fillReview();syncPay();seen=false;requestAnimationFrame(sendLabel)}else seen=false;$("shB").scrollTop=0}
 function renderCart(){const L=$("cartL");let h="",t=0;
 flat.forEach(([n,p],i)=>{if(!qty[i])return;t+=qty[i]*p;h+=`<div class="cr"><div><b>${n}</b><small>${f(p)}</small></div><div class="q"><button class="plus" data-cid="${i}" data-d="1" aria-label="زيادة">+</button><em>${qty[i]}</em><button data-cid="${i}" data-d="-1" aria-label="نقصان">−</button></div><b class="lt">${f(qty[i]*p)}</b></div>`});
 L.innerHTML=h+`<div class="cr" style="border:0"><b>المجموع</b><b class="lt" style="font-size:18px;color:var(--acc)">${f(t)}</b></div>`}
@@ -431,8 +435,8 @@ const HOW=[
 ["🧁","اختر أصنافك","اضغط زر ➕ بجانب أي صنف لإضافته، وزر ➖ لتنقيص الكمية.","الأصناف التي تختارها تظهر في الشريط السفلي مع المجموع."],
 ["🛒","افتح السلة","اضغط زر «عرض السلة» أسفل الشاشة، وراجع أصنافك وكمياتها والمجموع.","تقدر تزيد أو تنقص الكميات من داخل السلة، ثم اضغط «متابعة»."],
 ["📝","اكتب بياناتك","اكتب اسمك، واختر منطقتك، وأضف العنوان بالتفصيل (أقرب نقطة دالة) ورقم هاتفك.","الحقول التي عليها * إجبارية، ورقم الهاتف الثاني اختياري."],
-["📅","حدّد موعد الاستلام","اختر تاريخ استلام الطلبية، ثم حدّد ساعة الاستلام.","طريقة الدفع حالياً: كاش."],
-["✅","راجع طلبك","في الخطوة الأخيرة ستجد ملخص طلبك، والعربون 50% من القيمة الكلية.","سيتم تأكيد طريقة تسليم العربون معك عبر واتساب."],
+["📅","حدّد موعد الاستلام","اختر تاريخ استلام الطلبية، ثم حدّد ساعة الاستلام.","طريقة الدفع: كاش أو تحويل مصرفي."],
+["✅","راجع طلبك","في الخطوة الأخيرة ستجد ملخص طلبك، والعربون 50% من القيمة الكلية.","لن يتم تأكيد أي طلب بدون عربون. حوّل على الحساب وأرفق صورة التحويل على واتساب."],
 ["💬","أرسل عبر واتساب","اضغط «إرسال الطلب عبر واتساب» فيفتح واتساب ومعه رسالة طلبك جاهزة. اضغط «إرسال» داخل واتساب حتى يصلنا طلبك.","بعدها نتواصل معك لتأكيد الطلب 💛"]];
 let hi=0;
 function hwRender(dir){const st=$("hwSt"),[ic,t,p,sm]=HOW[hi];st.innerHTML="";
@@ -448,6 +452,20 @@ $("hwPrev").onclick=()=>{if(hi>0){hi--;hwRender(-1)}};
 $("hwNext").onclick=()=>{if(hi<HOW.length-1){hi++;hwRender(1)}else{hwClose();$("menu").scrollIntoView({behavior:RM?"auto":"smooth"})}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("howM").hidden)hwClose()});
 let slot="";$("slot").oninput=e=>{const v=e.target.value;if(!v){slot="";return}const [h,m]=v.split(":");slot="الساعة "+(h%12||12)+":"+m+(h<12?" ص":" م")};
+let amt="dep";
+function payInfo(t){const bank=document.querySelector("input[name=pay]:checked").value==="تحويل مصرفي",full=bank&&amt==="full";return{bank,full,label:full?"المبلغ المطلوب تحويله (كامل)":"العربون المطلوب (50%)",now:full?t:t*.5,rest:full?0:t*.5}}
+function syncPay(){const t=calc().t,i=payInfo(t);$("amtBox").hidden=!i.bank;$("amtDep").textContent=f(t*.5);$("amtFull").textContent=f(t);
+document.querySelectorAll("[data-amt]").forEach(b=>{b.classList.toggle("on",b.dataset.amt===amt);b.setAttribute("aria-pressed",b.dataset.amt===amt)});
+$("sDepL").textContent=i.full?"المبلغ المطلوب تحويله":"العربون (50%)";$("sDep").textContent=f(i.now);$("sRem").textContent=f(i.rest);
+$("depNote").innerHTML="<span>"+(i.full?"حوّل القيمة كاملة":"قيمة العربون المطلوب تحويلها (50%)")+"</span><b>"+f(i.now)+"</b>"+(i.full?"":"<small>المتبقي "+f(i.rest)+(i.bank?"":" كاش")+"</small>")}
+$("amtBox").onclick=e=>{const b=e.target.closest("[data-amt]");if(b){amt=b.dataset.amt;syncPay()}};
+let seen=false;
+function sendLabel(){const B=$("shB");if($("sheet").hidden||step!==3)return;if(B.scrollTop+B.clientHeight>=B.scrollHeight-30)seen=true;$("send").textContent=seen?"إرسال الطلب عبر واتساب":"⬇️ انزل إلى أسفل القائمة"}
+$("shB").addEventListener("scroll",sendLabel,{passive:true});addEventListener("resize",sendLabel);
+const doSend=$("send").onclick;$("send").onclick=e=>{if(!seen){$("shB").scrollTo({top:$("shB").scrollHeight,behavior:RM?"auto":"smooth"});return}doSend(e)};
+async function copyText(v){try{await navigator.clipboard.writeText(v);return true}catch(e){}
+const a=document.createElement("textarea");a.value=v;a.readOnly=true;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;toast(await copyText(b.dataset.copy)?"تم النسخ ✅":"تعذّر النسخ، اضغط مطولاً على الرقم وانسخه")});
 upd();
 </script>
 </body>
