@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>شيف الاء – اختار طلبك</title>
-<meta name="claude:search" content="موقع طلب أونلاين لمطعم شيف الاء (Cafe Alaa). يعرض قائمة المعجنات والسندوتشات والطواجن بالدينار، ويختار الزبون الكميات ثم يرسل الطلب تلقائيا عبر واتساب مع عربون 50%. تصميم دافئ بلون بني وكريمي، يشبه تطبيقات طلب الطعام.">
+<meta name="claude:search" content="موقع طلب أونلاين لمعمل شيف الاء. يعرض قائمة المعجنات والسندوتشات والطواجن بالدينار، ويختار الزبون الكميات ثم يرسل الطلب تلقائيا عبر واتساب مع عربون 50%. تصميم دافئ بلون بني وكريمي، يشبه تطبيقات طلب الطعام.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -210,6 +210,7 @@ h2.rv:not(.in)::after{transform:scaleX(0)}
 .hw-st small{color:var(--mut);line-height:1.7;font-size:13px}
 .hw-nav{display:flex;gap:10px;margin-top:14px}.hw-nav .btn{flex:1;margin:0}
 @media (prefers-reduced-motion:reduce){.hw-ic,.hw-box,.hw-bg,.hw-st{animation:none!important}}
+#slot.bad{outline:2px solid var(--err)}
 </style>
 </head>
 <body>
@@ -218,7 +219,7 @@ h2.rv:not(.in)::after{transform:scaleX(0)}
 <div id="ok" hidden><div class="okb"><div class="tick"><svg viewBox="0 0 52 52" width="44" height="44"><path class="ck" d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>تم تجهيز طلبك ❤️</h3><p>أكمل إرسال الرسالة في واتساب ليصلنا طلبك</p><div class="oid" id="oid"></div><div class="sum" id="okS"></div><a class="btn" id="okWa" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:10px">فتح واتساب لإكمال الإرسال</a><button class="btn shr" style="width:100%;margin-top:8px;background:transparent;color:var(--acc);border:1px solid var(--acc)">📤 شارك الموقع مع أصدقائك</button><button class="btn" id="okNew" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)">طلب جديد</button></div></div>
 <div id="splash"><img alt=""><div class="sl"></div></div>
 <main>
-<div class="love"><b>صُنع بكل حب ❤️</b><span>لأن كل وجبة عندنا تستاهل تتذوّق، نحضّروها بكل عناية وحب باش توصلك بألذ طعم 😍</span></div>
+<div class="love"><b>صُنع بكل حب ❤️</b><span>لأن كل صنف في معملنا يستاهل يتذوّق، نحضّروه بكل عناية وحب باش يوصلك بألذ طعم 😍</span></div>
 <div id="rep" class="rep" hidden><button type="button" class="btn" id="repB" style="width:100%"></button><button type="button" class="lnk" id="clrB">مسح بياناتي المحفوظة</button></div>
 <div id="menu"></div>
 <h2>🎁 البوكسات <span class="soon">قريباً</span></h2>
@@ -236,7 +237,7 @@ h2.rv:not(.in)::after{transform:scaleX(0)}
 
 
 <label>تاريخ استلام الطلبية <span class="req">*</span></label><div class="dt"><select id="pdd"></select><select id="pdm"></select><select id="pdy"></select></div>
-<label>فترة الاستلام <span class="req">*</span></label><div class="seg" id="slot"><button type="button" data-v="صباحاً">🌅 صباحاً</button><button type="button" data-v="ظهراً">☀️ ظهراً</button></div>
+<label for="slot">ساعة الاستلام <span class="req">*</span></label><input type="time" id="slot">
 <label>طريقة الدفع</label>
 <div class="pay"><label><input type="radio" name="pay" value="كاش" checked> كاش</label><label style="opacity:.55"><input type="radio" name="pay" value="تحويل مصرفي" disabled> تحويل مصرفي <small>(قريباً)</small></label></div>
 </div><div class="pn" id="p3p" hidden><div class="sum" id="rv3"></div><div id="lines" class="lines"></div>
@@ -245,16 +246,16 @@ h2.rv:not(.in)::after{transform:scaleX(0)}
 <div><span>المجموع الكلي</span><b id="sTotal"></b></div>
 <div><span>عدد الأصناف</span><b id="sKinds"></b></div>
 <div><span>إجمالي القطع</span><b id="sPieces"></b></div>
-<div><span>العربون الإجباري (50%)</span><b id="sDep"></b></div>
+<div><span>العربون (50%)</span><b id="sDep"></b></div>
 <div><span>المتبقي</span><b id="sRem"></b></div>
 </div>
-<p class="note">العربون إجباري بنسبة 50% من القيمة الكلية، وسيتم تأكيد طريقة تسليمه معك عبر واتساب.</p></div></div><div class="sh-foot"><div id="err"></div><div class="row"><button type="button" class="btn gh" id="back" hidden>رجوع</button><button type="button" class="btn" id="next">متابعة</button><button type="button" class="btn" id="send" hidden>إرسال الطلب عبر واتساب</button></div></div></div></div>
+<p class="note">العربون بنسبة 50% من القيمة الكلية، وسيتم تأكيد طريقة تسليمه معك عبر واتساب.</p></div></div><div class="sh-foot"><div id="err"></div><div class="row"><button type="button" class="btn gh" id="back" hidden>رجوع</button><button type="button" class="btn" id="next">متابعة</button><button type="button" class="btn" id="send" hidden>إرسال الطلب عبر واتساب</button></div></div></div></div>
 </main>
 <footer><button type="button" class="btn shr" style="margin-bottom:10px">📤 شارك الموقع مع أصدقائك</button><div>تم إنشاء الموقع عن طريق <b>كنيمو</b><br>للتواصل عبر واتساب: <a href="https://wa.me/218928617654" target="_blank" rel="noopener" dir="ltr">0928617654</a></div></footer>
 
 <div id="bar"><div><div id="bCount" style="font-size:13px"></div><b id="bTotal"></b></div><button class="btn" id="go" disabled>عرض السلة</button></div>
 <script>
-// ضع رقم واتساب المطعم هنا بصيغة دولية بدون + (مثال ليبيا: 218912345678)
+// ضع رقم واتساب المعمل هنا بصيغة دولية بدون + (مثال ليبيا: 218912345678)
 const WA_NUMBER="218929005353";
 const MENU=[
 {t:"🥐 المعجنات والمخبوزات",i:[["بيتزا",2],["كرواسون تن",3.5],["كرواسون دجاج",4],["كرواسون مفروم",4.5],["صفيحة جبنة وسبانخ",4],["صفيحة لحم",4.5],["بوريك جبنة وسبانخ",5],["بوريك مفروم",6]]},
@@ -281,7 +282,7 @@ if(!ar){$("err").textContent="اختر المنطقة، أو اكتب اسمها
 const oid=String.fromCharCode(65+Math.random()*26|0)+(1000+Math.random()*9000|0);
 const dy=+$("pdy").value,dm=+$("pdm").value,dd=+$("pdd").value;
 if(!dy||!dm||!dd||new Date(dy,dm-1,dd)<new Date(new Date().setHours(0,0,0,0))){$("err").textContent="اختر تاريخ الاستلام (اليوم أو بعده).";return}
-if(!slot){$("err").textContent="اختر فترة الاستلام (صباحاً أو ظهراً).";return}
+if(!slot){$("err").textContent="حدّد ساعة الاستلام.";return}
 const pdTxt=dd+" "+MON[dm-1]+" "+dy+" – "+slot;
 
 
@@ -289,9 +290,10 @@ const pdTxt=dd+" "+MON[dm-1]+" "+dy+" – "+slot;
 $("err").textContent="";
 const pay=document.querySelector("input[name=pay]:checked").value;
 const lines=flat.map(([n,p],i)=>qty[i]?`• ${n} × ${qty[i]} = ${f(qty[i]*p)}`:null).filter(Boolean).join("\n");
-const msg=`طلب جديد #${oid} – شيف الاء\n\nالاسم: ${name}\nالمدينة: طرابلس\nالمنطقة: ${ar}\nالعنوان: ${loc}\nالهاتف الأول: ${p1}\nالهاتف الثاني: ${p2||"—"}\nتاريخ الاستلام: ${pdTxt}\n\nقيمة الطلب: ${f(c.t)}\nعدد الأصناف: ${c.kinds} (إجمالي القطع: ${c.pcs})\n\nالطلب:\n${lines}\n\nطريقة الدفع: ${pay}\nالعربون المطلوب (50%): ${f(c.t*.5)}\nالمتبقي: ${f(c.t*.5)}`;
+const now=new Date(),nowTxt=now.getDate()+" "+MON[now.getMonth()]+" "+now.getFullYear()+" – "+(now.getHours()%12||12)+":"+String(now.getMinutes()).padStart(2,"0")+(now.getHours()<12?" صباحاً":" مساءً");
+const msg=`طلب جديد #${oid} – شيف الاء\nوقت الطلب: ${nowTxt}\n\nالاسم: ${name}\nالمدينة: طرابلس\nالمنطقة: ${ar}\nالعنوان: ${loc}\nالهاتف الأول: ${p1}\nالهاتف الثاني: ${p2||"—"}\nتاريخ الاستلام: ${pdTxt}\n\nقيمة الطلب: ${f(c.t)}\nعدد الأصناف: ${c.kinds} (إجمالي القطع: ${c.pcs})\n\nالطلب:\n${lines}\n\nطريقة الدفع: ${pay}\nالعربون المطلوب (50%): ${f(c.t*.5)}\nالمتبقي: ${f(c.t*.5)}`;
 const url=`https://wa.me/${WA_NUMBER.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
-saveMe();window.open(url,"_blank")||(location.href=url);showOk(oid,url,c,pdTxt,ar,pay)};
+saveMe();window.open(url,"_blank")||(location.href=url);showOk(oid,url,c,pdTxt,ar,pay,nowTxt)};
 
 
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -310,8 +312,8 @@ setTimeout(()=>$("splash").classList.add("out"),1800);setTimeout(()=>$("splash")
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.filter(x=>x.isIntersecting).forEach((x,k)=>{const t=x.target;t.style.transitionDelay=k*90+"ms";t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.style.transitionDelay=""},1500+k*90)})},{threshold:.08});
 const els=[...document.querySelectorAll(".item,#menu h2,.love,.brand")];els.forEach((e,i)=>{e.classList.add("rv");if(e.classList.contains("item"))e.style.setProperty("--dx",(i%2?-1:1)*60+"px")});
 setTimeout(()=>els.forEach(e=>io.observe(e)),1700)}
-function showOk(oid,url,c,pdTxt,ar,pay){$("oid").textContent="#"+oid;$("okWa").href=url;const S=$("okS");S.innerHTML="";
-[["قيمة الطلب",f(c.t)],["العربون المطلوب (50%)",f(c.t*.5)],["المتبقي",f(c.t*.5)],["المنطقة",ar],["تاريخ الاستلام",pdTxt],["طريقة الدفع",pay]].forEach(([k,v])=>{const d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;d.append(a,b);S.append(d)});
+function showOk(oid,url,c,pdTxt,ar,pay,nowTxt){$("oid").textContent="#"+oid;$("okWa").href=url;const S=$("okS");S.innerHTML="";
+[["وقت الطلب",nowTxt],["قيمة الطلب",f(c.t)],["العربون المطلوب (50%)",f(c.t*.5)],["المتبقي",f(c.t*.5)],["المنطقة",ar],["تاريخ الاستلام",pdTxt],["طريقة الدفع",pay]].forEach(([k,v])=>{const d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;d.append(a,b);S.append(d)});
 $("ok").hidden=false;window.scrollTo(0,0);celebrate()}
 $("okNew").onclick=()=>{Object.keys(qty).forEach(k=>{qty[k]=0;$("q"+k).textContent=0});upd();$("ok").hidden=true;showRep();window.scrollTo(0,0)};
 function toast(m){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:60;max-width:90%;text-align:center";document.body.append(t)}t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display="none"},4000)}
@@ -336,7 +338,7 @@ function v2(){const nm=$("name").value.trim(),lc=$("loc").value.trim(),ph=$("p1"
 BAD=[];if(!nm)BAD.push("name");if(!lc)BAD.push("loc");if(ph.replace(/\D/g,"").length<8)BAD.push("p1");if(BAD.length)return "الاسم والعنوان ورقم الهاتف الأول (صحيح) حقول إجبارية.";
 const ar=$("area").value==="__o"?$("area2").value.trim():$("area").value;if(!ar){BAD.push($("area").value==="__o"?"area2":"area");return "اختر المنطقة، أو اكتب اسمها إذا لم تكن مدرجة."}
 const dy=+$("pdy").value,dm=+$("pdm").value,dd=+$("pdd").value;
-if(!dy||!dm||!dd||new Date(dy,dm-1,dd)<new Date(new Date().setHours(0,0,0,0))){BAD.push("pdd","pdm","pdy");return "اختر تاريخ الاستلام (اليوم أو بعده)."}if(!slot){BAD.push("slot");return "اختر فترة الاستلام (صباحاً أو ظهراً)."}return ""}
+if(!dy||!dm||!dd||new Date(dy,dm-1,dd)<new Date(new Date().setHours(0,0,0,0))){BAD.push("pdd","pdm","pdy");return "اختر تاريخ الاستلام (اليوم أو بعده)."}if(!slot){BAD.push("slot");return "حدّد ساعة الاستلام."}return ""}
 function fillReview(){const R3=$("rv3");R3.innerHTML="";const ar=$("area").value==="__o"?$("area2").value.trim():$("area").value,p2=$("p2").value.trim();
 [["الاسم",$("name").value.trim()],["الهاتف",$("p1").value.trim()+(p2?" - "+p2:"")],["المنطقة",ar],["العنوان",$("loc").value.trim()],["تاريخ الاستلام",$("pdd").value+" "+MON[+$("pdm").value-1]+" "+$("pdy").value+" – "+slot],["طريقة الدفع",document.querySelector("input[name=pay]:checked").value]].forEach(([k,v])=>{const d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;d.append(a,b);R3.append(d)})}
 $("next").onclick=()=>{if(step===1){if(calc().pcs)go(2)}else if(step===2){const e=v2();if(e){$("err").textContent=e;flagBad();return}go(3)}};
@@ -392,7 +394,7 @@ el.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||el.classList.c
 ["gesturestart","gesturechange","gestureend"].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 function flagBad(){document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));void document.body.offsetWidth;BAD.forEach(id=>{const e=$(id);if(e)e.classList.add("bad")});try{if(navigator.vibrate)navigator.vibrate(40)}catch(e){}const b=document.querySelector(".bad");if(b&&b.scrollIntoView)b.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})}
 ["input","change"].forEach(n=>document.addEventListener(n,e=>{if(e.target.classList)e.target.classList.remove("bad")}));
-$("slot").addEventListener("click",()=>$("slot").classList.remove("bad"));
+$("slot").addEventListener("input",()=>$("slot").classList.remove("bad"));
 {const sp=$("sp");let q=0;addEventListener("scroll",()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const m=document.documentElement.scrollHeight-innerHeight;sp.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"})},{passive:true})}
 {const br=document.querySelector(".brand");if(br&&!RM)for(let i=0;i<16;i++){const e=document.createElement("i");e.className="em";e.style.cssText=`left:${15+Math.random()*70}%;--d:${(3+Math.random()*3).toFixed(1)}s;--dl:-${(Math.random()*5).toFixed(1)}s;--x:${((Math.random()-.5)*60).toFixed(0)}px`;br.append(e)}}
 (function(){const cv=$("fx");if(RM||!cv.getContext)return;const cx=cv.getContext("2d");let W,H,P=[],dpr=Math.min(devicePixelRatio||1,2),ly=scrollY,run=true;
@@ -426,11 +428,11 @@ sparks($("skin"))};
 try{localStorage.removeItem("skin")}catch(e){}
 
 const HOW=[
-["🍽️","اختر أصنافك","اضغط زر ➕ بجانب أي صنف لإضافته، وزر ➖ لتنقيص الكمية.","الأصناف التي تختارها تظهر في الشريط السفلي مع المجموع."],
+["🧁","اختر أصنافك","اضغط زر ➕ بجانب أي صنف لإضافته، وزر ➖ لتنقيص الكمية.","الأصناف التي تختارها تظهر في الشريط السفلي مع المجموع."],
 ["🛒","افتح السلة","اضغط زر «عرض السلة» أسفل الشاشة، وراجع أصنافك وكمياتها والمجموع.","تقدر تزيد أو تنقص الكميات من داخل السلة، ثم اضغط «متابعة»."],
 ["📝","اكتب بياناتك","اكتب اسمك، واختر منطقتك، وأضف العنوان بالتفصيل (أقرب نقطة دالة) ورقم هاتفك.","الحقول التي عليها * إجبارية، ورقم الهاتف الثاني اختياري."],
-["📅","حدّد موعد الاستلام","اختر تاريخ استلام الطلبية، ثم الفترة: صباحاً أو ظهراً.","طريقة الدفع حالياً: كاش."],
-["✅","راجع طلبك","في الخطوة الأخيرة ستجد ملخص طلبك، والعربون الإجباري 50% من القيمة الكلية.","سيتم تأكيد طريقة تسليم العربون معك عبر واتساب."],
+["📅","حدّد موعد الاستلام","اختر تاريخ استلام الطلبية، ثم حدّد ساعة الاستلام.","طريقة الدفع حالياً: كاش."],
+["✅","راجع طلبك","في الخطوة الأخيرة ستجد ملخص طلبك، والعربون 50% من القيمة الكلية.","سيتم تأكيد طريقة تسليم العربون معك عبر واتساب."],
 ["💬","أرسل عبر واتساب","اضغط «إرسال الطلب عبر واتساب» فيفتح واتساب ومعه رسالة طلبك جاهزة. اضغط «إرسال» داخل واتساب حتى يصلنا طلبك.","بعدها نتواصل معك لتأكيد الطلب 💛"]];
 let hi=0;
 function hwRender(dir){const st=$("hwSt"),[ic,t,p,sm]=HOW[hi];st.innerHTML="";
@@ -438,14 +440,14 @@ const a=document.createElement("div");a.className="hw-ic";a.textContent=ic;
 const h=document.createElement("h3");h.textContent=t;const pp=document.createElement("p");pp.textContent=p;const sg=document.createElement("small");sg.textContent=sm;
 st.append(a,h,pp,sg);st.classList.remove("sf","sb");void st.offsetWidth;if(!RM&&dir)st.classList.add(dir>0?"sf":"sb");
 $("hwDots").innerHTML=HOW.map((_,i)=>'<i'+(i===hi?' class="on"':'')+'></i>').join("");
-$("hwPrev").style.visibility=hi?"visible":"hidden";$("hwNext").textContent=hi===HOW.length-1?"ابدأ الطلب 🍽️":"التالي"}
+$("hwPrev").style.visibility=hi?"visible":"hidden";$("hwNext").textContent=hi===HOW.length-1?"ابدأ الطلب 🧁":"التالي"}
 function hwClose(){$("howM").hidden=true;document.body.style.overflow=""}
 $("how").onclick=()=>{hi=0;hwRender(0);$("howM").hidden=false;document.body.style.overflow="hidden"};
 $("hwX").onclick=hwClose;$("hwBg").onclick=hwClose;
 $("hwPrev").onclick=()=>{if(hi>0){hi--;hwRender(-1)}};
 $("hwNext").onclick=()=>{if(hi<HOW.length-1){hi++;hwRender(1)}else{hwClose();$("menu").scrollIntoView({behavior:RM?"auto":"smooth"})}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("howM").hidden)hwClose()});
-let slot="";$("slot").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;slot=b.dataset.v;[...$("slot").children].forEach(x=>x.classList.toggle("on",x===b))};
+let slot="";$("slot").oninput=e=>{const v=e.target.value;if(!v){slot="";return}const [h,m]=v.split(":");slot="الساعة "+(h%12||12)+":"+m+(h<12?" ص":" م")};
 upd();
 </script>
 </body>
