@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>شيف الاء – اختار طلبك</title>
 <meta name="claude:search" content="موقع طلب أونلاين لمعمل شيف الاء. يعرض قائمة المعجنات والسندوتشات والطواجن بالدينار، ويختار الزبون الكميات ثم يرسل الطلب تلقائيا عبر واتساب مع عربون 50%. تصميم دافئ بلون بني وكريمي، يشبه تطبيقات طلب الطعام.">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf6ec;--card:#fffdf7;--ink:#3a2f22;--mut:#8a7a64;--brand:#fcfaf4;--acc:#b07d2c;--line:#eadfc6;--on:#fff;--ok:#1f7a4d;--err:#b3261e;
@@ -216,6 +216,19 @@ h2.rv:not(.in)::after{transform:scaleX(0)}
 .hw-nav{display:flex;gap:10px;margin-top:14px}.hw-nav .btn{flex:1;margin:0}
 @media (prefers-reduced-motion:reduce){.hw-ic,.hw-box,.hw-bg,.hw-st{animation:none!important}}
 #slot.bad{outline:2px solid var(--err)}
+/* ===== all devices ===== */
+.item>div:first-child{min-width:0}.q{flex:none}
+main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+@media (max-width:420px){header{padding-top:66px}}
+@media (min-width:760px){main{max-width:920px}
+#menu{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}#menu h2{grid-column:1/-1}
+#co,#rep,.love{max-width:640px;margin-inline:auto}
+#bar{padding-inline:max(16px,calc((100% - 920px)/2))}}
+/* ===== suggestions box ===== */
+#fbOpen{display:block;width:100%;margin:18px 0 6px}
+#fbM{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:16px}
+.fb-box{position:relative;width:100%;max-width:400px;max-height:90dvh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.fb-box h3{margin:0;color:var(--acc);font-size:18px;text-align:center}
 </style>
 </head>
 <body>
@@ -254,17 +267,26 @@ h2.rv:not(.in)::after{transform:scaleX(0)}
 <div><span>المتبقي</span><b id="sRem"></b></div>
 </div>
 <div class="seg" id="amtBox" hidden style="margin:10px 0"><button type="button" data-amt="dep" class="on">العربون فقط<small id="amtDep"></small></button><button type="button" data-amt="full">القيمة كاملة<small id="amtFull"></small></button></div><div class="amt" id="depNote"></div><div class="bank" id="bank3"><h4>🏦 مصرف الصحاري</h4><p>باسم: <strong>عبد العاطي محمد نويرات</strong></p><div class="br"><div><span>رقم الحساب</span><b dir="ltr">2000105328</b></div><button type="button" data-copy="2000105328">📋 نسخ</button></div><div class="br"><div><span>الآيبان (IBAN)</span><b dir="ltr">LY79006001000002000105328</b></div><button type="button" data-copy="LY79006001000002000105328">📋 نسخ</button></div><p class="shot">📸 بعد إتمام الطلب، أرفق صورة التحويل على واتساب ليتم تأكيد طلبك.</p></div><p class="must">⚠️ ملاحظة: لن يتم تأكيد أي طلب بدون عربون.</p></div></div><div class="sh-foot"><div id="err"></div><div class="row"><button type="button" class="btn gh" id="back" hidden>رجوع</button><button type="button" class="btn" id="next">متابعة</button><button type="button" class="btn" id="send" hidden>إرسال الطلب عبر واتساب</button></div></div></div></div>
+<button type="button" class="btn" id="fbOpen">📮 صندوق اقتراحات أو شكاوي</button>
 </main>
 <footer><button type="button" class="btn shr" style="margin-bottom:10px">📤 شارك الموقع مع أصدقائك</button><div>تم إنشاء الموقع عن طريق <b>كنيمو</b><br>للتواصل عبر واتساب: <a href="https://wa.me/218928617654" target="_blank" rel="noopener" dir="ltr">0928617654</a></div></footer>
 
+<div id="fbM" hidden><div class="hw-bg" id="fbBg"></div><div class="fb-box" role="dialog" aria-modal="true" aria-labelledby="fbT">
+<h3 id="fbT">📮 صندوق اقتراحات أو شكاوي معمل الاء</h3>
+<label for="fbType">نوع الرسالة</label><select id="fbType" style="width:100%"><option>اقتراح تعديل</option><option>شكوى</option></select>
+<label for="fbName">الاسم (اختياري)</label><input type="text" id="fbName" maxlength="40">
+<label for="fbText">رسالتك <span class="req">*</span></label><textarea id="fbText" rows="4" maxlength="600"></textarea>
+<div id="fbErr" class="must" role="alert"></div>
+<div class="row"><button type="button" class="btn gh" id="fbX">إغلاق</button><button type="button" class="btn" id="fbSend">إرسال عبر واتساب</button></div>
+</div></div>
 <div id="bar"><div><div id="bCount" style="font-size:13px"></div><b id="bTotal"></b></div><button class="btn" id="go" disabled>عرض السلة</button></div>
 <script>
 // ضع رقم واتساب المعمل هنا بصيغة دولية بدون + (مثال ليبيا: 218912345678)
 const WA_NUMBER="218929005353";
 const MENU=[
 {t:"🥐 المعجنات والمخبوزات",i:[["بيتزا",2],["كرواسون تن",3.5],["كرواسون دجاج",4],["كرواسون مفروم",4.5],["صفيحة جبنة وسبانخ",4],["صفيحة لحم",4.5],["بوريك جبنة وسبانخ",5],["بوريك مفروم",6]]},
-{t:"🌯 السندوتشات والبرجر",i:[["سندوتشات كرسبي",6],["كرسبي تورتيلا",7],["خبيزة البالونة حشوة دجاج كرسبي",6.5],["شاورما",6],["شاورما لحم",8],["ميني برجر دجاج",6],["ميني برجر لحم",7],["سندوتشات فاهيتا",6],["طابونة",6],["خبيزة كسكاس دجاج وبطاطا",5.5],["خبيزة كسكاس شريحة سكالوب",6],["خبيزة كسكاس كبدة اسكندراني",9],["خبيزة كسكاس بالكباب",6]]},
-{t:"🍲 الطواجن والمقبلات",i:[["طاجين جبن قوالب",5.5],["طاجين جبن مربعات",8],["كبة",6],["تارت دجاج",6]]}
+{t:"🌯 السندوتشات والبرجر",i:[["سندوتشات كرسبي",6],["كرسبي تورتيلا",7],["خبيزة البالونة حشوة دجاج كرسبي",6.5],["شاورما",6],["شاورما لحم",8],["ميني برجر دجاج",6],["ميني برجر لحم",7],["سندوتشات فاهيتا",6],["طابونة",6],["خبيزة كسكاس دجاج وبطاطا",5.5],["خبيزة كسكاس شريحة سكالوب",6],["خبيزة كسكاس كبدة اسكندراني",9],["خبيزة كسكاس بالكباب",6],["ساندويتش مفروم",7]]},
+{t:"🍲 الطواجن والمقبلات",i:[["طاجين جبن قوالب",5.5],["طاجين جبن مربعات",8],["كبة",6],["تارت دجاج",6],["مبطن",8]]}
 ];
 const qty={},$=id=>document.getElementById(id);
 
@@ -377,7 +399,6 @@ upd();if(n){openSheet();toast("تمت إضافة طلبك السابق، عدّ�
 $("clrB").onclick=()=>{try{localStorage.removeItem("me")}catch(e){}["name","p1","p2","loc","area2"].forEach(k=>{$(k).value=""});$("area").value="";$("area2").style.display="none";$("rep").hidden=true;toast("تم مسح بياناتك المحفوظة")};
 showRep();
 
-["gesturestart","gesturechange","gestureend"].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 
 let BAD=[];
 function animNum(el,to){const from=el._v||0;el._v=to;cancelAnimationFrame(el._r);if(RM||from===to){el.textContent=f(to);return}
@@ -395,7 +416,6 @@ const rs=()=>{el.classList.remove("tilting");["--rx","--ry","--sc"].forEach(k=>e
 el.addEventListener("pointerdown",e=>{if(!e.target.closest(".q"))tl(e)});
 el.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||el.classList.contains("tilting"))tl(e)});
 ["pointerup","pointercancel","pointerleave"].forEach(n=>el.addEventListener(n,rs))})}
-["gesturestart","gesturechange","gestureend"].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 function flagBad(){document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));void document.body.offsetWidth;BAD.forEach(id=>{const e=$(id);if(e)e.classList.add("bad")});try{if(navigator.vibrate)navigator.vibrate(40)}catch(e){}const b=document.querySelector(".bad");if(b&&b.scrollIntoView)b.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})}
 ["input","change"].forEach(n=>document.addEventListener(n,e=>{if(e.target.classList)e.target.classList.remove("bad")}));
 $("slot").addEventListener("input",()=>$("slot").classList.remove("bad"));
@@ -467,6 +487,24 @@ async function copyText(v){try{await navigator.clipboard.writeText(v);return tru
 const a=document.createElement("textarea");a.value=v;a.readOnly=true;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;toast(await copyText(b.dataset.copy)?"تم النسخ ✅":"تعذّر النسخ، اضغط مطولاً على الرقم وانسخه")});
 upd();
+const FB_NUMBER="218928617654";
+const fbShow=on=>{$("fbM").hidden=!on;document.body.style.overflow=on?"hidden":"";$("fbErr").textContent=""};
+$("fbOpen").onclick=()=>fbShow(true);$("fbX").onclick=$("fbBg").onclick=()=>fbShow(false);
+$("fbSend").onclick=()=>{const t=$("fbText").value.trim(),n=$("fbName").value.trim();
+if(!t){$("fbErr").textContent="اكتب رسالتك أولاً.";return}
+const url="https://wa.me/"+FB_NUMBER+"?text="+encodeURIComponent("صندوق اقتراحات أو شكاوي معمل الاء\nالنوع: "+$("fbType").value+(n?"\nالاسم: "+n:"")+"\n\n"+t);
+window.open(url,"_blank")||(location.href=url);$("fbText").value="";fbShow(false)};
+</script>
+<div id="closed" role="alertdialog" aria-labelledby="closedT" style="position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#14100c;color:#f6e7c8">
+<div style="font-size:56px">🛠️</div>
+<h2 id="closedT" style="margin:0;font-size:26px">الموقع مغلق للتحديث</h2>
+<p style="margin:0;font-size:17px">معمل الاء يجهّز لكم الأفضل، نرجع قريباً 🤍</p>
+</div>
+<script>
+/* لفتح الموقع من جديد: غيّر true إلى false */
+const CLOSED=true;
+if(CLOSED){[...document.body.children].forEach(e=>{if(e.id!=="closed")e.inert=true});document.documentElement.style.overflow="hidden"}
+else document.getElementById("closed").remove();
 </script>
 </body>
 </html>
