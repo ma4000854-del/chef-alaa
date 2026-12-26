@@ -579,5 +579,26 @@ const show=()=>{up.hidden=scrollY<500;const r=bar.getBoundingClientRect();up.sty
 addEventListener("scroll",show,{passive:true});addEventListener("click",()=>setTimeout(show,350));
 up.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});show()}
 </script>
+<script>
+/* ===== funny button ===== */
+{const j=["قلنا ممنوع الضغط! شكلك جيعان 😂","الدايت يبدأ غدوة… زي كل يوم 🥲","ثلاجتك فتحتها خمس مرات ومازالت فاضية 👀","الميني بيتزا تسأل عليك 🍕","قلت «قطعة وحدة بس»؟ نكتة حلوة 🤣","المبطن شافك وانحرج 🥔","ريحة المعمل وصلتلك من الشاشة؟ 👃","خلاص اطلب، إيدك تعبت من الضغط 🙃"];
+let k=0;const b=document.createElement("button");b.type="button";b.className="btn";b.style.cssText="display:block;width:100%;margin:14px 0 4px";b.textContent="🤫 ممنوع الضغط";
+const t=document.createElement("div");t.setAttribute("role","status");t.style.cssText="text-align:center;font-weight:700;font-size:17px;min-height:28px;color:var(--acc)";
+document.getElementById("fbOpen").before(b,t);
+b.onclick=()=>{t.textContent=j[k++%j.length];
+if(!b.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+b.animate([{transform:"rotate(-4deg)"},{transform:"rotate(4deg)"},{transform:"none"}],{duration:180,iterations:3});
+for(let n=0;n<14;n++){const e=document.createElement("i");e.textContent=["🍕","🥐","😋","👩‍🍳","🥟"][n%5];e.style.cssText="position:fixed;top:-40px;z-index:40;pointer-events:none;font-style:normal;font-size:28px;left:"+Math.random()*92+"%";document.body.appendChild(e);
+e.animate([{transform:"none"},{transform:`translateY(110vh) rotate(${Math.random()*720-360}deg)`}],{duration:1600+Math.random()*1400,easing:"ease-in"}).onfinish=()=>e.remove()}}}
+</script>
+<script>
+/* ===== runaway button ===== */
+{const w=document.createElement("div");w.style.cssText="text-align:center;margin:10px 0;padding:6px 0";
+const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="🍔 أكل ببلاش";b.style.cssText="display:inline-block;width:auto;transition:transform .2s";
+w.appendChild(b);document.getElementById("nav").before(w);
+const l=["هييي وين ماشي؟ 🏃","قرّبت… بس لا 😜","إيدك بطيئة 🐢","آخر محاولة، نوعدك 🤞"];let n=0;
+b.onclick=()=>{if(n<l.length){b.textContent=l[n++];b.style.transform=`translate(${(n%2?1:-1)*70}px,${n%2?-14:12}px) rotate(${n%2?8:-8}deg)`}
+else{b.textContent="😂 صدّقت؟ الببلاش هو الضحكة بس";b.style.transform="none";n=0}}}
+</script>
 </body>
 </html>
