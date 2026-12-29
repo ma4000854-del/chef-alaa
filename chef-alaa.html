@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>شيف الاء – اختار طلبك</title>
-<meta name="claude:search" content="موقع طلب أونلاين لمعمل شيف الاء. يعرض قائمة المعجنات والسندوتشات والطواجن بالدينار، ويختار الزبون الكميات ثم يرسل الطلب تلقائيا عبر واتساب مع عربون 50%. تصميم دافئ بلون بني وكريمي، يشبه تطبيقات طلب الطعام.">
+<meta name="claude:search" content="موقع طلب أونلاين لمعمل شيف الاء. يعرض قائمة المعجنات والسندوتشات والطواجن بالدينار، ويختار الزبون الكميات ثم يرسل الطلب تلقائيا عبر واتساب وفق شروط الحجز. تصميم دافئ بلون بني وكريمي، يشبه تطبيقات طلب الطعام.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -258,12 +258,13 @@ main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env
 #tabs button{border:1px solid rgba(247,227,168,.35);color:var(--g1);background:rgba(255,255,255,.04);transition:background .25s,color .25s}
 #tabs button.on{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:var(--g1);color:var(--bg2);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #menu h2{scroll-margin-top:165px}
+#terms .tc,#agB .tc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}#terms ul,#agB ul{margin:6px 0 0;padding-inline-start:18px;line-height:1.9}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas><div id="sp"></div>
 <header><button type="button" id="skin" class="skinbtn">🌸 لو تحب الوردي اضغط هنا</button><button type="button" id="how" class="skinbtn howbtn">❓ كيف أطلب؟</button><img class="hlogo" alt="شعار شيف الاء"><h1 class="ttl">شيف الاء</h1><p>اختار طلبك، وإحنا نحضّروه بكل حب ❤️</p><div class="chips"><span>🤍 صُنع بكل حب</span><span>💬 الطلب عبر واتساب</span><span>📅 اختر موعد استلامك</span></div></header>
-<div id="ok" hidden><div class="okb"><div class="tick"><svg viewBox="0 0 52 52" width="44" height="44"><path class="ck" d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>تم تجهيز طلبك ❤️</h3><p>أكمل إرسال الرسالة في واتساب ليصلنا طلبك</p><div class="oid" id="oid"></div><div class="sum" id="okS"></div><div class="bank" id="bankOk"><h4>🏦 مصرف الصحاري</h4><p>باسم: <strong>عبد العاطي محمد نويرات</strong></p><div class="br"><div><span>رقم الحساب</span><b dir="ltr">2000105328</b></div><button type="button" data-copy="2000105328">📋 نسخ</button></div><div class="br"><div><span>الآيبان (IBAN)</span><b dir="ltr">LY79006001000002000105328</b></div><button type="button" data-copy="LY79006001000002000105328">📋 نسخ</button></div><p class="shot">📸 بعد إتمام الطلب، أرفق صورة التحويل على واتساب ليتم تأكيد طلبك.</p></div><p class="must">⚠️ ملاحظة: لن يتم تأكيد أي طلب بدون عربون.</p><a class="btn" id="okWa" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:10px">فتح واتساب لإكمال الإرسال</a><button class="btn shr" style="width:100%;margin-top:8px;background:transparent;color:var(--acc);border:1px solid var(--acc)">📤 شارك الموقع مع أصدقائك</button><button class="btn" id="okNew" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)">طلب جديد</button></div></div>
+<div id="ok" hidden><div class="okb"><div class="tick"><svg viewBox="0 0 52 52" width="44" height="44"><path class="ck" d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>تم تجهيز طلبك ❤️</h3><p>أكمل إرسال الرسالة في واتساب ليصلنا طلبك</p><div class="oid" id="oid"></div><div class="sum" id="okS"></div><div class="bank" id="bankOk"><h4>🏦 مصرف الصحاري</h4><p>باسم: <strong>عبد العاطي محمد نويرات</strong></p><div class="br"><div><span>رقم الحساب</span><b dir="ltr">2000105328</b></div><button type="button" data-copy="2000105328">📋 نسخ</button></div><div class="br"><div><span>الآيبان (IBAN)</span><b dir="ltr">LY79006001000002000105328</b></div><button type="button" data-copy="LY79006001000002000105328">📋 نسخ</button></div><p class="shot">📸 بعد إتمام الطلب، أرفق صورة التحويل على واتساب ليتم تأكيد طلبك.</p></div><p class="must">⚠️ الطلبات فوق 1000 دينار يُشترط لها عربون بنصف القيمة.</p><a class="btn" id="okWa" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:10px">فتح واتساب لإكمال الإرسال</a><button class="btn shr" style="width:100%;margin-top:8px;background:transparent;color:var(--acc);border:1px solid var(--acc)">📤 شارك الموقع مع أصدقائك</button><button class="btn" id="okNew" style="width:100%;margin-top:8px;background:transparent;color:var(--mut)">طلب جديد</button></div></div>
 <div id="splash"><img alt=""><div class="sl"></div></div>
 <main>
 <div class="love"><b>صُنع بكل حب ❤️</b><span>لأن كل صنف في معملنا يستاهل يتذوّق، نحضّروه بكل عناية وحب باش يوصلك بألذ طعم 😍</span></div>
@@ -285,6 +286,7 @@ main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env
 
 <label>تاريخ استلام الطلبية <span class="req">*</span></label><div class="dt"><select id="pdd"></select><select id="pdm"></select><select id="pdy"></select></div>
 <label for="slot">ساعة الاستلام <span class="req">*</span></label><input type="time" id="slot">
+<label for="note">تعديل على الطلب (الألوان أو الحشوات)</label><textarea id="note" rows="2" maxlength="300" placeholder="اكتب التعديل بشكل واضح"></textarea>
 <label>طريقة الدفع</label>
 <div class="pay"><label><input type="radio" name="pay" value="كاش" checked> كاش</label><label><input type="radio" name="pay" value="تحويل مصرفي"> تحويل مصرفي</label></div></div><div class="pn" id="p3p" hidden><div class="sum" id="rv3"></div><div id="lines" class="lines" hidden></div>
 <div class="sum">
@@ -295,7 +297,8 @@ main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env
 <div><span id="sDepL">العربون (50%)</span><b id="sDep"></b></div>
 <div><span>المتبقي</span><b id="sRem"></b></div>
 </div>
-<div class="seg" id="amtBox" hidden style="margin:10px 0"><button type="button" data-amt="dep" class="on">العربون فقط<small id="amtDep"></small></button><button type="button" data-amt="full">القيمة كاملة<small id="amtFull"></small></button></div><div class="amt" id="depNote"></div><div class="bank" id="bank3"><h4>🏦 مصرف الصحاري</h4><p>باسم: <strong>عبد العاطي محمد نويرات</strong></p><div class="br"><div><span>رقم الحساب</span><b dir="ltr">2000105328</b></div><button type="button" data-copy="2000105328">📋 نسخ</button></div><div class="br"><div><span>الآيبان (IBAN)</span><b dir="ltr">LY79006001000002000105328</b></div><button type="button" data-copy="LY79006001000002000105328">📋 نسخ</button></div><p class="shot">📸 بعد إتمام الطلب، أرفق صورة التحويل على واتساب ليتم تأكيد طلبك.</p></div><p class="must">⚠️ ملاحظة: لن يتم تأكيد أي طلب بدون عربون.</p></div></div><div class="sh-foot"><div id="err"></div><div class="row"><button type="button" class="btn gh" id="back" hidden>رجوع</button><button type="button" class="btn" id="next">متابعة</button><button type="button" class="btn" id="send" hidden>إرسال الطلب عبر واتساب</button></div></div></div></div>
+<div class="seg" id="amtBox" hidden style="margin:10px 0"><button type="button" data-amt="dep" class="on">العربون فقط<small id="amtDep"></small></button><button type="button" data-amt="full">القيمة كاملة<small id="amtFull"></small></button></div><div class="amt" id="depNote"></div><div class="bank" id="bank3"><h4>🏦 مصرف الصحاري</h4><p>باسم: <strong>عبد العاطي محمد نويرات</strong></p><div class="br"><div><span>رقم الحساب</span><b dir="ltr">2000105328</b></div><button type="button" data-copy="2000105328">📋 نسخ</button></div><div class="br"><div><span>الآيبان (IBAN)</span><b dir="ltr">LY79006001000002000105328</b></div><button type="button" data-copy="LY79006001000002000105328">📋 نسخ</button></div><p class="shot">📸 بعد إتمام الطلب، أرفق صورة التحويل على واتساب ليتم تأكيد طلبك.</p></div><p class="must">⚠️ الطلبات فوق 1000 دينار يُشترط لها عربون بنصف القيمة.</p></div></div><div class="sh-foot"><div id="err"></div><div class="row"><button type="button" class="btn gh" id="back" hidden>رجوع</button><button type="button" class="btn" id="next">متابعة</button><button type="button" class="btn" id="send" hidden>إرسال الطلب عبر واتساب</button></div></div></div></div>
+<section id="terms"><h2>📋 شروط الحجز</h2><div class="tc"><b>بيانات الحجز</b><ul><li>إرسال رقم المستلم والعنوان وصورة الصنف المطلوب، مع تحديد العدد والموعد.</li><li>في حال وجود أي تعديل، يرجى كتابته بشكل واضح.</li></ul></div><div class="tc"><b>طرق الدفع</b><ul><li>التحويل عند الحجز فقط، أو الدفع نقداً عند الاستلام.</li><li>للطلبات التي تتجاوز قيمتها 1000 دينار، يُشترط دفع عربون بقيمة نصف الطلب.</li></ul></div><div class="tc"><b>موعد الحجز والتخصيص</b><ul><li>الحجز المبكر أفضل وأكثر ضماناً.</li><li>يجب الحجز قبل الموعد بيوم واحد على الأقل.</li><li>الحد الأدنى للطلب 10 قطع.</li><li>يمكن تغيير الألوان والحشوات.</li></ul></div></section>
 <button type="button" class="btn" id="fbOpen">📮 صندوق اقتراحات أو شكاوي</button>
 </main>
 <footer><button type="button" class="btn shr" style="margin-bottom:10px">📤 شارك الموقع مع أصدقائك</button><div>تم إنشاء الموقع عن طريق <b>كنيمو</b><br>للتواصل عبر واتساب: <a href="https://wa.me/218928617654" target="_blank" rel="noopener" dir="ltr">0928617654</a></div></footer>
@@ -331,6 +334,8 @@ const kilo=s=>s.i.map((x,j)=>{if(j%2)return"";const a=k++,b=k++;qty[a]=qty[b]=0;
 $("menu").innerHTML=MENU.map(s=>`<h2>${s.t}</h2>`+(s.w?kilo(s):s.i.map(([n,p])=>{const id=k++;qty[id]=0;return `<div class="item"><div><b>${n}</b><span>${f(p)}</span></div><div class="q"><button class="plus" data-id="${id}" data-d="1" aria-label="زيادة">+</button><em id="q${id}">0</em><button data-id="${id}" data-d="-1" aria-label="نقصان">−</button></div></div>`}).join(""))).join("");
 const flat=MENU.flatMap(s=>s.i);
 function calc(){let t=0,kinds=0,pcs=0;flat.forEach(([n,p],i)=>{if(qty[i]){t+=qty[i]*p;kinds++;pcs+=qty[i]}});return{t,kinds,pcs}}
+const few=()=>calc().pcs<10&&!flat.some(([n],i)=>qty[i]&&n.startsWith("بوكس"));
+const FEW="الحد الأدنى للطلب 10 قطع.";
 function upd(){const c=calc();$("lines").innerHTML=flat.map(([n,p],i)=>qty[i]?`<div class="ln"><div>${n}<small>${qty[i]} ${n.includes("كيلو)")||n.startsWith("بوكس")?"":"قطعة "}× ${f(p)}</small></div><b>${f(qty[i]*p)}</b></div>`:"").join("");animNum($("bTotal"),c.t);$("bCount").textContent=c.kinds+" صنف • "+c.pcs+" قطعة";$("go").disabled=!c.pcs;if(!c.pcs&&!$("sheet").hidden)closeSheet();renderCart();
 $("sTotal").textContent=f(c.t);$("sKinds").textContent=c.kinds;$("sPieces").textContent=c.pcs;$("sDep").textContent=f(c.t*.5);$("sRem").textContent=f(c.t*.5)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;const id=b.dataset.id;qty[id]=Math.max(0,qty[id]+ +b.dataset.d);$("q"+id).textContent=qty[id];upd();bump($("q"+id));bump($("bTotal"));if(+b.dataset.d>0)fly(b)});
@@ -338,12 +343,13 @@ $("bar").onclick=()=>{if(calc().pcs)openSheet()};
 $("send").onclick=()=>{
 const c=calc(),name=$("name").value.trim(),loc=$("loc").value.trim(),p1=$("p1").value.trim(),p2=$("p2").value.trim();
 if(!c.pcs){$("err").textContent="اختر صنفاً واحداً على الأقل.";return}
+if(few()){$("err").textContent=FEW;return}
 if(!name||!loc||p1.replace(/\D/g,"").length<8){$("err").textContent="الاسم والموقع ورقم الهاتف الأول (صحيح) حقول إجبارية.";return}
 const ar=$("area").value==="__o"?$("area2").value.trim():$("area").value;
 if(!ar){$("err").textContent="اختر المنطقة، أو اكتب اسمها إذا لم تكن مدرجة.";return}
 const oid=String.fromCharCode(65+Math.random()*26|0)+(1000+Math.random()*9000|0);
 const dy=+$("pdy").value,dm=+$("pdm").value,dd=+$("pdd").value;
-if(!dy||!dm||!dd||new Date(dy,dm-1,dd)<new Date(new Date().setHours(0,0,0,0))){$("err").textContent="اختر تاريخ الاستلام (اليوم أو بعده).";return}
+if(!dy||!dm||!dd||new Date(dy,dm-1,dd)<=new Date()){$("err").textContent="الحجز قبل الموعد بيوم على الأقل، اختر من غدٍ فما بعد.";return}
 if(!slot){$("err").textContent="حدّد ساعة الاستلام.";return}
 const pdTxt=dd+" "+MON[dm-1]+" "+dy+" – "+slot;
 
@@ -353,7 +359,7 @@ $("err").textContent="";
 const pay=document.querySelector("input[name=pay]:checked").value;
 const lines=flat.map(([n,p],i)=>qty[i]?`• ${n} × ${qty[i]} = ${f(qty[i]*p)}`:null).filter(Boolean).join("\n");
 const now=new Date(),nowTxt=now.getDate()+" "+MON[now.getMonth()]+" "+now.getFullYear()+" – "+(now.getHours()%12||12)+":"+String(now.getMinutes()).padStart(2,"0")+(now.getHours()<12?" صباحاً":" مساءً");
-const msg=`طلب جديد #${oid} – شيف الاء\nوقت الطلب: ${nowTxt}\n\nالاسم: ${name}\nالمدينة: طرابلس\nالمنطقة: ${ar}\nالعنوان: ${loc}\nالهاتف الأول: ${p1}\nالهاتف الثاني: ${p2||"—"}\nتاريخ الاستلام: ${pdTxt}\n\nقيمة الطلب: ${f(c.t)}\nعدد الأصناف: ${c.kinds} (إجمالي القطع: ${c.pcs})\n\nالطلب:\n${lines}\n\nطريقة الدفع: ${pay}\n${payInfo(c.t).label}: ${f(payInfo(c.t).now)}\nالمتبقي: ${f(payInfo(c.t).rest)}\n\n📸 سأرفق صورة التحويل هنا لتأكيد الطلب.`;
+const msg=`طلب جديد #${oid} – شيف الاء\nوقت الطلب: ${nowTxt}\n\nالاسم: ${name}\nالمدينة: طرابلس\nالمنطقة: ${ar}\nالعنوان: ${loc}\nالهاتف الأول: ${p1}\nالهاتف الثاني: ${p2||"—"}\nتاريخ الاستلام: ${pdTxt}\n\nقيمة الطلب: ${f(c.t)}\nعدد الأصناف: ${c.kinds} (إجمالي القطع: ${c.pcs})\n\nالطلب:\n${lines}\n\nطريقة الدفع: ${pay}\n${payInfo(c.t).label}: ${f(payInfo(c.t).now)}\nالمتبقي: ${f(payInfo(c.t).rest)}${$("note").value.trim()?"\n\nالتعديل المطلوب: "+$("note").value.trim():""}\n\n📸 سأرفق صورة التحويل هنا لتأكيد الطلب.`;
 const url=`https://wa.me/${WA_NUMBER.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
 saveMe();window.open(url,"_blank")||(location.href=url);showOk(oid,url,c,pdTxt,ar,pay,nowTxt)};
 
@@ -374,7 +380,7 @@ setTimeout(()=>$("splash").classList.add("out"),1800);setTimeout(()=>$("splash")
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.filter(x=>x.isIntersecting).forEach((x,k)=>{const t=x.target;t.style.transitionDelay=k*90+"ms";t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.style.transitionDelay=""},1500+k*90)})},{threshold:.08});
 const els=[...document.querySelectorAll(".item,#menu h2,.love,.brand")];els.forEach((e,i)=>{e.classList.add("rv");if(e.classList.contains("item"))e.style.setProperty("--dx",(i%2?-1:1)*60+"px")});
 setTimeout(()=>els.forEach(e=>io.observe(e)),1700)}
-function showOk(oid,url,c,pdTxt,ar,pay,nowTxt){$("oid").textContent="#"+oid;$("okWa").href=url;const S=$("okS");S.innerHTML="";
+function showOk(oid,url,c,pdTxt,ar,pay,nowTxt){$("bankOk").hidden=!(payInfo(c.t).now>0);$("oid").textContent="#"+oid;$("okWa").href=url;const S=$("okS");S.innerHTML="";
 [["وقت الطلب",nowTxt],["قيمة الطلب",f(c.t)],[payInfo(c.t).label,f(payInfo(c.t).now)],["المتبقي",f(payInfo(c.t).rest)],["المنطقة",ar],["تاريخ الاستلام",pdTxt],["طريقة الدفع",pay]].forEach(([k,v])=>{const d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;d.append(a,b);S.append(d)});
 $("ok").hidden=false;window.scrollTo(0,0);celebrate()}
 $("okNew").onclick=()=>{amt="dep";Object.keys(qty).forEach(k=>{qty[k]=0;$("q"+k).textContent=0});upd();$("ok").hidden=true;showRep();window.scrollTo(0,0)};
@@ -400,10 +406,10 @@ function v2(){const nm=$("name").value.trim(),lc=$("loc").value.trim(),ph=$("p1"
 BAD=[];if(!nm)BAD.push("name");if(!lc)BAD.push("loc");if(ph.replace(/\D/g,"").length<8)BAD.push("p1");if(BAD.length)return "الاسم والعنوان ورقم الهاتف الأول (صحيح) حقول إجبارية.";
 const ar=$("area").value==="__o"?$("area2").value.trim():$("area").value;if(!ar){BAD.push($("area").value==="__o"?"area2":"area");return "اختر المنطقة، أو اكتب اسمها إذا لم تكن مدرجة."}
 const dy=+$("pdy").value,dm=+$("pdm").value,dd=+$("pdd").value;
-if(!dy||!dm||!dd||new Date(dy,dm-1,dd)<new Date(new Date().setHours(0,0,0,0))){BAD.push("pdd","pdm","pdy");return "اختر تاريخ الاستلام (اليوم أو بعده)."}if(!slot){BAD.push("slot");return "حدّد ساعة الاستلام."}return ""}
+if(!dy||!dm||!dd||new Date(dy,dm-1,dd)<=new Date()){BAD.push("pdd","pdm","pdy");return "الحجز قبل الموعد بيوم على الأقل، اختر من غدٍ فما بعد."}if(!slot){BAD.push("slot");return "حدّد ساعة الاستلام."}return ""}
 function fillReview(){const R3=$("rv3");R3.innerHTML="";const ar=$("area").value==="__o"?$("area2").value.trim():$("area").value,p2=$("p2").value.trim();
 [["الاسم",$("name").value.trim()],["الهاتف",$("p1").value.trim()+(p2?" - "+p2:"")],["المنطقة",ar],["العنوان",$("loc").value.trim()],["تاريخ الاستلام",$("pdd").value+" "+MON[+$("pdm").value-1]+" "+$("pdy").value+" – "+slot],["طريقة الدفع",document.querySelector("input[name=pay]:checked").value]].forEach(([k,v])=>{const d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;d.append(a,b);R3.append(d)})}
-$("next").onclick=()=>{if(step===1){if(calc().pcs)go(2)}else if(step===2){const e=v2();if(e){$("err").textContent=e;flagBad();return}go(3)}};
+$("next").onclick=()=>{if(step===1){if(few())$("err").textContent=FEW;else if(calc().pcs)go(2)}else if(step===2){const e=v2();if(e){$("err").textContent=e;flagBad();return}go(3)}};
 $("back").onclick=()=>go(step-1);$("shX").onclick=closeSheet;$("shBg").onclick=closeSheet;
 function shake(){const b=$("bar");b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk")}
 function fly(from){if(RM||!Element.prototype.animate){return}
@@ -492,7 +498,7 @@ const HOW=[
 ["🛒","افتح السلة","اضغط زر «عرض السلة» أسفل الشاشة، وراجع أصنافك وكمياتها والمجموع.","تقدر تزيد أو تنقص الكميات من داخل السلة، ثم اضغط «متابعة»."],
 ["📝","اكتب بياناتك","اكتب اسمك، واختر منطقتك، وأضف العنوان بالتفصيل (أقرب نقطة دالة) ورقم هاتفك.","الحقول التي عليها * إجبارية، ورقم الهاتف الثاني اختياري."],
 ["📅","حدّد موعد الاستلام","اختر تاريخ استلام الطلبية، ثم حدّد ساعة الاستلام.","طريقة الدفع: كاش أو تحويل مصرفي."],
-["✅","راجع طلبك","في الخطوة الأخيرة ستجد ملخص طلبك، والعربون 50% من القيمة الكلية.","لن يتم تأكيد أي طلب بدون عربون. حوّل على الحساب وأرفق صورة التحويل على واتساب."],
+["✅","راجع طلبك","في الخطوة الأخيرة ستجد ملخص طلبك، وطريقة الدفع.","الطلبات فوق 1000 دينار تحتاج عربوناً بنصف القيمة."],
 ["💬","أرسل عبر واتساب","اضغط «إرسال الطلب عبر واتساب» فيفتح واتساب ومعه رسالة طلبك جاهزة. اضغط «إرسال» داخل واتساب حتى يصلنا طلبك.","بعدها نتواصل معك لتأكيد الطلب 💛"]];
 let hi=0;
 function hwRender(dir){const st=$("hwSt"),[ic,t,p,sm]=HOW[hi];st.innerHTML="";
@@ -509,11 +515,10 @@ $("hwNext").onclick=()=>{if(hi<HOW.length-1){hi++;hwRender(1)}else{hwClose();$("
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("howM").hidden)hwClose()});
 let slot="";$("slot").oninput=e=>{const v=e.target.value;if(!v){slot="";return}const [h,m]=v.split(":");slot="الساعة "+(h%12||12)+":"+m+(h<12?" ص":" م")};
 let amt="dep";
-function payInfo(t){const bank=document.querySelector("input[name=pay]:checked").value==="تحويل مصرفي",full=bank&&amt==="full";return{bank,full,label:full?"المبلغ المطلوب تحويله (كامل)":"العربون المطلوب (50%)",now:full?t:t*.5,rest:full?0:t*.5}}
-function syncPay(){const t=calc().t,i=payInfo(t);$("amtBox").hidden=!i.bank;$("amtDep").textContent=f(t*.5);$("amtFull").textContent=f(t);
-document.querySelectorAll("[data-amt]").forEach(b=>{b.classList.toggle("on",b.dataset.amt===amt);b.setAttribute("aria-pressed",b.dataset.amt===amt)});
-$("sDepL").textContent=i.full?"المبلغ المطلوب تحويله":"العربون (50%)";$("sDep").textContent=f(i.now);$("sRem").textContent=f(i.rest);
-$("depNote").innerHTML="<span>"+(i.full?"حوّل القيمة كاملة":"قيمة العربون المطلوب تحويلها (50%)")+"</span><b>"+f(i.now)+"</b>"+(i.full?"":"<small>المتبقي "+f(i.rest)+(i.bank?"":" كاش")+"</small>")}
+function payInfo(t){const bank=document.querySelector("input[name=pay]:checked").value==="تحويل مصرفي",need=!bank&&t>1000,now=bank?t:need?t*.5:0;return{bank,full:bank,label:bank?"المبلغ المطلوب تحويله (كامل)":need?"العربون المطلوب (50%)":"المطلوب عند الحجز",now,rest:t-now}}
+function syncPay(){const i=payInfo(calc().t),pay=i.now>0;$("amtBox").hidden=true;$("sDepL").textContent=i.label;$("sDep").textContent=f(i.now);$("sRem").textContent=f(i.rest);
+$("depNote").hidden=$("bank3").hidden=!pay;$("depNote").innerHTML=pay?"<span>"+i.label+"</span><b>"+f(i.now)+"</b>"+(i.rest?"<small>المتبقي "+f(i.rest)+" كاش عند الاستلام</small>":""):""}
+document.querySelectorAll("input[name=pay]").forEach(r=>r.addEventListener("change",syncPay));
 $("amtBox").onclick=e=>{const b=e.target.closest("[data-amt]");if(b){amt=b.dataset.amt;syncPay()}};
 let seen=false;
 function sendLabel(){const B=$("shB");if($("sheet").hidden||step!==3)return;if(B.scrollTop+B.clientHeight>=B.scrollHeight-30)seen=true;$("send").textContent=seen?"إرسال الطلب عبر واتساب":"⬇️ انزل إلى أسفل القائمة"}
@@ -549,29 +554,6 @@ $("find").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 $("clr").onclick=()=>{$("find").value="";search();$("find").focus()};
 addEventListener("scroll",mark,{passive:true});mark();
 </script>
-<style>
-/* ===== snow ===== */
-#menu .item{position:relative}
-.cap{position:absolute;top:-4px;left:6px;width:calc(100% - 12px);height:26px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(70,110,160,.45))}
-.flake{position:fixed;top:-30px;z-index:15;pointer-events:none;color:#9fc6ee;filter:drop-shadow(0 0 2px #fff);animation:fall linear infinite}
-.flake svg{display:block;width:100%;height:100%}
-@keyframes fall{50%{margin-left:28px}100%{transform:translateY(110vh) rotate(300deg)}}
-@media (prefers-reduced-motion:reduce){.flake{display:none}}
-</style>
-<script>
-/* لإيقاف الثلج: غيّر true إلى false */
-const SNOW=true;
-if(SNOW){const R=(a,b)=>a+Math.random()*(b-a),n=v=>v.toFixed(1);
-/* كومة مختلفة لكل بطاقة: ارتفاعات وقطرات متفاوتة */
-document.querySelectorAll("#menu .item").forEach(e=>{let d="M0 7",x=0;
-while(x<300){const w=Math.min(R(25,75),300-x);d+=`Q${n(x+w/2)} ${n(R(-5,4))} ${n(x+w)} ${n(R(2,7))}`;x+=w}
-while(x>0){const w=Math.min(R(14,55),x),m=x-w/2,drip=Math.random()<.3?R(17,26):R(8,13);d+=`C${n(x-w*.3)} ${n(drip)} ${n(m-w*.2)} ${n(drip)} ${n(x-w)} ${n(R(6,9))}`;x-=w}
-e.insertAdjacentHTML("beforeend",`<svg class="cap" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="${d}Z" fill="#fff" stroke="#c3daf0" stroke-width="1"/></svg>`)});
-const arm='<path d="M12 12V1M12 4L9 2M12 4l3-2M12 7.500L8.500 5M12 7.500l3.500-2.500"/>';
-const flake='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">'+[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a} 12 12)">${arm}</g>`).join("")+'</svg>';
-for(let i=0;i<22;i++){const f=document.createElement("i");f.className="flake";f.setAttribute("aria-hidden","true");f.innerHTML=flake;const z=R(10,24),t=R(9,19);
-f.style.cssText=`left:${R(0,96)}%;width:${z}px;height:${z}px;opacity:${R(.6,1)};animation-duration:${t}s;animation-delay:-${R(0,t)}s`;document.body.appendChild(f)}}
-</script>
 <button type="button" id="up" aria-label="الرجوع للأعلى" hidden style="position:fixed;left:50%;transform:translateX(-50%);z-index:30;width:46px;height:46px;border-radius:50%;border:2px solid var(--card);background:var(--acc);color:var(--on);font-size:22px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)">↑</button>
 <script>
 {const up=document.getElementById("up"),bar=document.getElementById("bar");
@@ -599,6 +581,29 @@ w.appendChild(b);document.getElementById("nav").before(w);
 const l=["هييي وين ماشي؟ 🏃","قرّبت… بس لا 😜","إيدك بطيئة 🐢","آخر محاولة، نوعدك 🤞"];let n=0;
 b.onclick=()=>{if(n<l.length){b.textContent=l[n++];b.style.transform=`translate(${(n%2?1:-1)*70}px,${n%2?-14:12}px) rotate(${n%2?8:-8}deg)`}
 else{b.textContent="😂 صدّقت؟ الببلاش هو الضحكة بس";b.style.transform="none";n=0}}}
+</script>
+<script>
+/* ===== hunger scanner (joke) ===== */
+{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="🩺 افحص جوعك";b.style.cssText="display:block;width:100%;margin:14px 0 4px";
+const t=document.createElement("div");t.setAttribute("role","status");t.style.cssText="text-align:center;font-weight:700;min-height:28px;color:var(--acc)";
+document.getElementById("fbOpen").before(b,t);
+const r=["جوعك 20%: أنت غير تتفرج ومضيع وقتنا 😌","جوعك 60%: بطنك بدأت تبعت إشعارات 📳","جوعك 99%: لو ما طلبتش توا حتاكل التليفون 📱","جوعك 150%: اتصلنا بالمطافي 🚒","النتيجة: أنت مش جيعان، أنت طفشان 😂"];
+b.onclick=()=>{b.disabled=true;t.textContent="⏳ جاري فحص المعدة… ما تتحركش";
+setTimeout(()=>{t.textContent=r[Math.floor(Math.random()*r.length)];b.disabled=false},1800)}}
+</script>
+<div id="agree" role="dialog" aria-modal="true" aria-label="شروط الحجز" style="position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:var(--card);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)">
+<div id="agB" style="flex:1;overflow:auto;padding:12px;width:100%;max-width:640px;margin:0 auto;box-sizing:border-box"></div>
+<div style="padding:12px;width:100%;max-width:640px;margin:0 auto;box-sizing:border-box;border-top:1px solid var(--line)"><label style="display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:12px;cursor:pointer"><input type="checkbox" id="agC" autocomplete="off" style="width:24px;height:24px;margin:0;flex:none">أوافق على شروط الحجز</label><button type="button" class="btn" id="agOk" style="width:100%" disabled>التالي</button></div></div>
+<script>
+/* ===== terms agreement on open ===== */
+{const box=document.getElementById("agree");
+/* تظهر بعد انتهاء شاشة الترحيب والشعار */
+box.style.display="none";setTimeout(()=>{box.style.display="flex"},2700);
+document.getElementById("agB").innerHTML=document.getElementById("terms").innerHTML;
+const off=[...document.body.children].filter(e=>e!==box&&!e.inert);off.forEach(e=>e.inert=true);
+document.documentElement.style.overflow="hidden";
+document.getElementById("agC").onchange=e=>{document.getElementById("agOk").disabled=!e.target.checked};
+document.getElementById("agOk").onclick=()=>{box.remove();off.forEach(e=>e.inert=false);document.documentElement.style.overflow=""}}
 </script>
 </body>
 </html>
