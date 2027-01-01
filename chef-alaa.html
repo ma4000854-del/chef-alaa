@@ -333,10 +333,11 @@ const qc=id=>`<div class="q"><button class="plus" data-id="${id}" data-d="1" ari
 const kilo=s=>s.i.map((x,j)=>{if(j%2)return"";const a=k++,b=k++;qty[a]=qty[b]=0;return `<div class="item kg"><b>${x[0].replace(" (نصف كيلو)","")}</b>`+[[a,"نصف كيلو",x[1]],[b,"كيلو",s.i[j+1][1]]].map(([id,l,p])=>`<div class="kr"><span>${l} • ${f(p)}</span>${qc(id)}</div>`).join("")+`</div>`}).join("");
 $("menu").innerHTML=MENU.map(s=>`<h2>${s.t}</h2>`+(s.w?kilo(s):s.i.map(([n,p])=>{const id=k++;qty[id]=0;return `<div class="item"><div><b>${n}</b><span>${f(p)}</span></div><div class="q"><button class="plus" data-id="${id}" data-d="1" aria-label="زيادة">+</button><em id="q${id}">0</em><button data-id="${id}" data-d="-1" aria-label="نقصان">−</button></div></div>`}).join(""))).join("");
 const flat=MENU.flatMap(s=>s.i);
+const deco={},dz=i=>deco[i]?" + زينة ورد "+deco[i]:"";
 function calc(){let t=0,kinds=0,pcs=0;flat.forEach(([n,p],i)=>{if(qty[i]){t+=qty[i]*p;kinds++;pcs+=qty[i]}});return{t,kinds,pcs}}
 const few=()=>calc().pcs<10&&!flat.some(([n],i)=>qty[i]&&n.startsWith("بوكس"));
 const FEW="الحد الأدنى للطلب 10 قطع.";
-function upd(){const c=calc();$("lines").innerHTML=flat.map(([n,p],i)=>qty[i]?`<div class="ln"><div>${n}<small>${qty[i]} ${n.includes("كيلو)")||n.startsWith("بوكس")?"":"قطعة "}× ${f(p)}</small></div><b>${f(qty[i]*p)}</b></div>`:"").join("");animNum($("bTotal"),c.t);$("bCount").textContent=c.kinds+" صنف • "+c.pcs+" قطعة";$("go").disabled=!c.pcs;if(!c.pcs&&!$("sheet").hidden)closeSheet();renderCart();
+function upd(){const c=calc();$("lines").innerHTML=flat.map(([n,p],i)=>qty[i]?`<div class="ln"><div>${n}${dz(i)}<small>${qty[i]} ${n.includes("كيلو)")||n.startsWith("بوكس")?"":"قطعة "}× ${f(p)}</small></div><b>${f(qty[i]*p)}</b></div>`:"").join("");animNum($("bTotal"),c.t);$("bCount").textContent=c.kinds+" صنف • "+c.pcs+" قطعة";$("go").disabled=!c.pcs;if(!c.pcs&&!$("sheet").hidden)closeSheet();renderCart();
 $("sTotal").textContent=f(c.t);$("sKinds").textContent=c.kinds;$("sPieces").textContent=c.pcs;$("sDep").textContent=f(c.t*.5);$("sRem").textContent=f(c.t*.5)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;const id=b.dataset.id;qty[id]=Math.max(0,qty[id]+ +b.dataset.d);$("q"+id).textContent=qty[id];upd();bump($("q"+id));bump($("bTotal"));if(+b.dataset.d>0)fly(b)});
 $("bar").onclick=()=>{if(calc().pcs)openSheet()};
@@ -358,7 +359,7 @@ const pdTxt=dd+" "+MON[dm-1]+" "+dy+" – "+slot;
 
 $("err").textContent="";
 const pay=document.querySelector("input[name=pay]:checked").value;
-const lines=flat.map(([n,p],i)=>qty[i]?`• ${n} × ${qty[i]} = ${f(qty[i]*p)}`:null).filter(Boolean).join("\n");
+const lines=flat.map(([n,p],i)=>qty[i]?`• ${n}${dz(i)} × ${qty[i]} = ${f(qty[i]*p)}`:null).filter(Boolean).join("\n");
 const now=new Date(),nowTxt=now.getDate()+" "+MON[now.getMonth()]+" "+now.getFullYear()+" – "+(now.getHours()%12||12)+":"+String(now.getMinutes()).padStart(2,"0")+(now.getHours()<12?" صباحاً":" مساءً");
 const msg=`طلب جديد #${oid} – شيف الاء\nوقت الطلب: ${nowTxt}\n\nالاسم: ${name}\nالمدينة: طرابلس\nالمنطقة: ${ar}\nالعنوان: ${loc}\nالهاتف الأول: ${p1}\nالهاتف الثاني: ${p2||"—"}\nتاريخ الاستلام: ${pdTxt}\n\nقيمة الطلب: ${f(c.t)}\nعدد الأصناف: ${c.kinds} (إجمالي القطع: ${c.pcs})\n\nالطلب:\n${lines}\n\nطريقة الدفع: ${pay}\n${payInfo(c.t).label}: ${f(payInfo(c.t).now)}\nالمتبقي: ${f(payInfo(c.t).rest)}${$("note").value.trim()?"\n\nالتعديل المطلوب: "+$("note").value.trim():""}\n\n📸 سأرفق صورة التحويل هنا لتأكيد الطلب.`;
 const url=`https://wa.me/${WA_NUMBER.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
@@ -400,7 +401,7 @@ document.querySelectorAll(".steps span").forEach((x,i)=>x.classList.toggle("on",
 $("pf").style.width=(n*33.34)+"%";$("back").hidden=n===1;$("next").hidden=n===3;$("send").hidden=n!==3;
 $("shT").textContent=["سلتك","بياناتك","تأكيد الطلب"][n-1];$("err").textContent="";if(n===3){fillReview();syncPay();seen=false;requestAnimationFrame(sendLabel)}else seen=false;$("shB").scrollTop=0}
 function renderCart(){const L=$("cartL");let h="",t=0;
-flat.forEach(([n,p],i)=>{if(!qty[i])return;t+=qty[i]*p;h+=`<div class="cr"><div><b>${n}</b><small>${f(p)}</small></div><div class="q"><button class="plus" data-cid="${i}" data-d="1" aria-label="زيادة">+</button><em>${qty[i]}</em><button data-cid="${i}" data-d="-1" aria-label="نقصان">−</button></div><b class="lt">${f(qty[i]*p)}</b></div>`});
+flat.forEach(([n,p],i)=>{if(!qty[i])return;t+=qty[i]*p;h+=`<div class="cr"><div><b>${n}${dz(i)}</b><small>${f(p)}</small></div><div class="q"><button class="plus" data-cid="${i}" data-d="1" aria-label="زيادة">+</button><em>${qty[i]}</em><button data-cid="${i}" data-d="-1" aria-label="نقصان">−</button></div><b class="lt">${f(qty[i]*p)}</b></div>`});
 L.innerHTML=h+`<div class="cr" style="border:0"><b>المجموع</b><b class="lt" style="font-size:18px;color:var(--acc)">${f(t)}</b></div>`}
 $("cartL").onclick=e=>{const b=e.target.closest("[data-cid]");if(!b)return;const i=b.dataset.cid;qty[i]=Math.max(0,qty[i]+ +b.dataset.d);$("q"+i).textContent=qty[i];upd()};
 function v2(){const nm=$("name").value.trim(),lc=$("loc").value.trim(),ph=$("p1").value.trim();
@@ -623,6 +624,15 @@ for(let i=0;i<44;i++){const a=i/44*6.283,v=1+Math.random()*2.6;P.push({x:X,y:Y,v
 const tick=t=>{if(t-last>700){boom();last=t}x.clearRect(0,0,c.width,c.height);
 P=P.filter(p=>(p.l-=.014)>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.vy=p.vy*.98+.03;x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
 requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+</script>
+<script>
+/* ===== زينة الورد الاختيارية: 1.5 على القطعة ===== */
+{const FOR=["شاورما","شاورما لحم","ميني برجر دجاج","ميني برجر لحم","كرسبي تورتيلا","سندوتشات كرسبي"],COL=["أحمر","وردي","أبيض","أصفر","برتقالي","بنفسجي","أزرق","مشكّل (كل الألوان)"];
+flat.forEach((x,i)=>{if(!FOR.includes(x[0]))return;const base=x[1],row=document.getElementById("q"+i).closest(".item"),price=row.firstElementChild.querySelector("span");
+const sel=document.createElement("select");sel.setAttribute("aria-label","زينة ورد لـ "+x[0]);sel.style.cssText="display:block;margin-top:6px;font:inherit;font-size:16px;padding:4px 8px;border-radius:10px;max-width:100%";
+sel.add(new Option("🌹 بدون زينة",""));COL.forEach(c=>sel.add(new Option("🌹 ورد "+c+" (+1.5)",c)));
+sel.onchange=()=>{deco[i]=sel.value;x[1]=base+(sel.value?1.5:0);if(price)price.textContent=f(x[1]);upd()};
+row.firstElementChild.appendChild(sel)})}
 </script>
 </body>
 </html>
